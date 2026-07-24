@@ -5,8 +5,7 @@ import re
 import joblib
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score,recall_score,f1_score,precision_score
+from sklearn.svm import LinearSVC
 
 
 data=pd.read_csv('./data/combined_data.csv')
@@ -17,15 +16,15 @@ y=data['label']
 def featuresAddOn(X):
     X=X.copy()
 
-    data['review_length'] = data['review'].str.split().str.len()
+    X['review_length'] = X['review'].str.split().str.len()
 
     punct_pattern = f"[{re.escape(string.punctuation)}]"
-    data['punctuation_count'] = data['review'].str.count(punct_pattern)
+    X['punctuation_count'] = X['review'].str.count(punct_pattern)
 
     promotional_words = ["amazing","best","excellent","perfect","must","buy","recommended","awesome","fantastic","wonderful","superb","great","worth","guaranteed","premium"]
-    data["promotional_words"] = (data["review"].str.lower().apply(lambda x: sum(word in x.split() for word in promotional_words)))
+    X["promotional_words"] = (X["review"].str.lower().apply(lambda x: sum(word in x.split() for word in promotional_words)))
 
-    data['capital_letters']=data['review'].str.findall(r'\b[A-Z0-9]+\b').str.len()
+    X['capital_letters']=X['review'].str.findall(r'\b[A-Z0-9]+\b').str.len()
 
     return X
 
@@ -37,7 +36,7 @@ preprocessor=ColumnTransformer(transformers=[
 
 x_processed=preprocessor.fit_transform(X)
 
-model=SVC(C=10,kernel='linear',max_iter=5000)
+model=LinearSVC(max_iter=100,C=1)
 model.fit(x_processed,y)
 
 joblib.dump(model,'./model/model.pkl')

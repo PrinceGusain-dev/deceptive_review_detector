@@ -3,7 +3,6 @@
 [![Python Version](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.3%2B-orange.svg)](https://scikit-learn.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-2.0%2B-purple.svg)](https://pandas.pydata.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
 An end-to-end Machine Learning pipeline and interactive CLI application that identifies deceptive, computer-generated, or fake reviews. The system is trained on an integrated, multi-domain dataset spanning **hotels and consumer products** to generalize effectively across different writing styles and platforms.
 
@@ -21,7 +20,7 @@ Online reviews are a primary driver of consumer decisions. Unfortunately, they a
   - *Review Length*: Word count of the review.
   - *Punctuation Density*: Frequency of punctuation marks.
   - *Promotional Language*: Counts of highly positive/sales-oriented buzzwords.
-  - *Capitalization Ratio*: Counts of words in ALL CAPS (indicative of shouty/spammy text).
+  - *Capitalization Ratio*: Counts of words in ALL CAPS (indicative of shouty/spammy text including the digits also).
 - **Comprehensive Model Selection**: Evaluates machine learning architectures using validation and test datasets.
 - **Interactive Prediction Tool**: A user-friendly CLI to check any review text instantly using the pre-trained production pipeline, outputting a prediction and corresponding confidence score.
 
@@ -63,44 +62,6 @@ Various machine learning algorithms were trained and optimized on the combined d
 └── README.md                # Project documentation
 ```
 
----
-
-## 🛠️ Setup & Installation
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/your-username/Deceptive_Review_Detector.git
-cd Deceptive_Review_Detector
-```
-
-### 2. Create and Activate a Virtual Environment
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
-
-# macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
-This project requires `pandas`, `scikit-learn`, `joblib`, and `numpy`. Install them directly via pip:
-```bash
-pip install pandas scikit-learn joblib numpy
-```
-
----
-
-## 💻 Usage
-
-### Run Prediction (Inference CLI)
-You can test the pre-trained production model instantly. Run the prediction script and input any review when prompted:
-
-```bash
-python src/prediction.py
-```
-
 **Example Run:**
 ```text
 ENTER THE REVIEW: "I stayed at this hotel last week. The room was spacious and clean, but the service at the front desk was a bit slow. Overall, a decent stay."
@@ -110,14 +71,6 @@ do you want to enter more: y
 ENTER THE REVIEW: "AMAZING!!! Best product ever!! Guaranteed to make you look 10 years younger overnight!!! Buy it now!!!"
 THE REVIEW IS FAKE!!! (Confidence: 99.81%)
 ```
-
-### Train the Model
-If you have the dataset placed in `data/combined_data.csv`, you can retrain the model and export the updated preprocessor and model pickles by running:
-
-```bash
-python src/train.py
-```
-
 ---
 
 ## 📈 Feature Engineering Details

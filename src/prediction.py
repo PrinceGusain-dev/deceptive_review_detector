@@ -1,6 +1,10 @@
 import pandas as pd
 from train import featuresAddOn
 import joblib
+import math
+
+preprocessor=joblib.load('./model/preprocessor.pkl')
+model=joblib.load('./model/model.pkl')
 
 ch='y'
 while ch in 'Yy':
@@ -10,15 +14,18 @@ while ch in 'Yy':
 
     X_with_feat=featuresAddOn(X)
 
-    preprocessor=joblib.load('./model/preprocessor.pkl')
-    model=joblib.load('./model/model.pkl')
-
     X_trans=preprocessor.transform(X_with_feat)
     pred=model.predict(X_trans)
 
+  
+    decision_score=model.decision_function(X_trans)[0]
+    prob=1 / (1 + math.exp(-decision_score))
+
     if pred[0]==1:
-        print("THE REVIEW IS FAKE!!!")
+        confidence=prob
+        print(f"THE REVIEW IS FAKE!!! (Confidence: {confidence * 100:.2f}%)")
     else:
-        print("THE REVIEW IS GENUINE!!!")
+        confidence=1 - prob
+        print(f"THE REVIEW IS GENUINE!!! (Confidence: {confidence * 100:.2f}%)")
 
     ch=input('do you want to enter more: ')

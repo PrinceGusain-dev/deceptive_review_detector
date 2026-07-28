@@ -8,11 +8,6 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 
 
-data=pd.read_csv('./data/combined_data.csv')
-
-X=data.drop(['label','cat'],axis=1)
-y=data['label']
-
 def featuresAddOn(X):
     X=X.copy()
 
@@ -29,15 +24,21 @@ def featuresAddOn(X):
     return X
 
 
-preprocessor=ColumnTransformer(transformers=[
-    ('text',TfidfVectorizer(stop_words='english',min_df=2,ngram_range=(1,2),lowercase=True),'review'),
-    ('num',StandardScaler(),['review_length','punctuation_count','promotional_words','capital_letters'])
-])
+if __name__ == '__main__':
+    data=pd.read_csv('./data/combined_data.csv')
 
-x_processed=preprocessor.fit_transform(X)
+    X=data.drop(['label','cat'],axis=1)
+    y=data['label']
 
-model=LinearSVC(max_iter=100,C=1)
-model.fit(x_processed,y)
+    preprocessor=ColumnTransformer(transformers=[
+        ('text',TfidfVectorizer(stop_words='english',min_df=2,ngram_range=(1,2),lowercase=True),'review'),
+        ('num',StandardScaler(),['review_length','punctuation_count','promotional_words','capital_letters'])
+    ])
 
-joblib.dump(model,'./model/model.pkl')
-joblib.dump(preprocessor,'./model/preprocessor.pkl')
+    x_processed=preprocessor.fit_transform(X)
+
+    model=LinearSVC(max_iter=100,C=1)
+    model.fit(x_processed,y)
+
+    joblib.dump(model,'./model/model.pkl')
+    joblib.dump(preprocessor,'./model/preprocessor.pkl')

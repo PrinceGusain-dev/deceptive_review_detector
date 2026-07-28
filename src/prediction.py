@@ -19,13 +19,13 @@ while ch in 'Yy':
 
   
     decision_score=model.decision_function(X_trans)[0]
-    prob=1 / (1 + math.exp(-decision_score))
+    conf_score=1 / (1 + math.exp(-decision_score))
 
     if pred[0]==1:
-        confidence=prob
+        confidence=conf_score
         print(f"THE REVIEW IS FAKE!!! (Confidence: {confidence * 100:.2f}%)")
     else:
-        confidence=1 - prob
+        confidence=1 - conf_score
         print(f"THE REVIEW IS GENUINE!!! (Confidence: {confidence * 100:.2f}%)")
 
-    ch=input('do you want to enter more: ')
+    ch=input("DO YOU WANT TO ENTER MORE (y/n)? : ")

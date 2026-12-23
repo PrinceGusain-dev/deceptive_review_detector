@@ -1,4 +1,4 @@
-# 🕵️‍♂️ Deceptive Review Detector
+#  Deceptive Review Detector
 
 [![Python Version](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.3%2B-orange.svg)](https://scikit-learn.org/)
@@ -8,11 +8,11 @@ An end-to-end Machine Learning pipeline and interactive CLI application that ide
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
 Online reviews are a primary driver of consumer decisions. Unfortunately, they are frequently manipulated by automated bots or paid actors writing fake reviews. This project addresses the challenge by extracting text-based and meta-linguistic features, comparing multiple classification models, and serving the highest-performing model through an interactive prediction CLI with confidence probability scores.
 
-### 🌟 Key Features
+### Key Features
 - **Multi-Domain Training**: Integrates distinct datasets for superior generalization:
   - **Hotel Reviews**: Deceptive Opinion Spam Corpus (truthful vs. deceptive).
   - **Product Reviews**: Amazon fake reviews dataset (Computer-Generated `CG` vs. Original `OR`).
@@ -26,13 +26,13 @@ Online reviews are a primary driver of consumer decisions. Unfortunately, they a
 
 ---
 
-## 📊 Model Evaluation & Comparison
+## Model Evaluation & Comparison
 
 Various machine learning algorithms were trained and optimized on the combined dataset. Below is a summary of the performance metrics across validation and test sets:
 
 | Model Architecture | Val Accuracy | Test Accuracy | Precision (Test) | Recall (Test) | F1-Score (Test) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Linear Support Vector Classifier (LinearSVC)** 🏆 | **89.82%** | **89.77%** | **0.9081** | **0.8850** | **0.8964** |
+| **Linear Support Vector Classifier (LinearSVC)**  | **89.82%** | **89.77%** | **0.9081** | **0.8850** | **0.8964** |
 | Support Vector Classifier (RBF Kernel) | 87.09% | 86.78% | 0.8824 | 0.8496 | 0.8657 |
 | Logistic Regression | 87.56% | 87.39% | 0.8841 | 0.8601 | 0.8719 |
 | XGBoost Classifier | 82.29% | 83.85% | 0.8354 | 0.8427 | 0.8390 |
@@ -42,7 +42,7 @@ Various machine learning algorithms were trained and optimized on the combined d
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```directory
 ├── data/                    # (Local only / gitignored) Raw CSV files from datasets
@@ -73,7 +73,7 @@ THE REVIEW IS FAKE!!! (Confidence: 99.81%)
 ```
 ---
 
-## 📈 Feature Engineering Details
+## Feature Engineering Details
 
 The pipeline uses a `ColumnTransformer` that processes features in two parallel paths:
 1. **Text Features**: A `TfidfVectorizer` that removes English stop words and extracts unigrams and bigrams (`ngram_range=(1,2)`) from the raw review text.
